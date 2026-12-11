@@ -1,0 +1,407 @@
+{
+  "pack_name": "The Football — 1908 Pioneer Era Legends (1880s–1920s)",
+  "version": "1.0",
+  "era": "1908",
+  "players": [
+    {
+      "first_name": "Charlie", "last_name": "Roberts", "nation_code": "ENG",
+      "preferred_club_short": "MNU", "squad_status": "senior",
+      "age": 25, "height_cm": 183, "preferred_foot": "Right",
+      "primary_position": "DM", "secondary_positions": "DC,MC",
+      "ca": 170, "pa": 180, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Iconic Red Devils captain & co-founder of the Players' Union (Dec 1907).",
+      "press_report": "The Athletic News (1908): 'A towering centre-half who revolutionized attacking half-back play and leads the Players' Union fight against the £4 wage ceiling.'",
+      "traits": ["Dictates Tempo", "Marks Opponent Tightly", "Stays Back At All Times"],
+      "unique_skills": ["Union Captain's Grit"],
+      "attr_overrides": {
+        "leadership": 97, "determination": 96, "bravery": 95, "tackling": 90,
+        "positioning": 91, "passing": 84, "stamina": 92, "strength": 89, "vision": 84
+      }
+    },
+    {
+      "first_name": "Billy", "last_name": "Meredith", "nation_code": "ENG",
+      "preferred_club_short": "MNU", "squad_status": "senior",
+      "age": 33, "height_cm": 175, "preferred_foot": "Right",
+      "primary_position": "AMR", "secondary_positions": "MR,AML",
+      "ca": 174, "pa": 182, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — 'The Welsh Wizard', football's first true superstar outside-right.",
+      "press_report": "Manchester Evening Chronicle (1908): 'Toothpick between his lips, Meredith glides down the muddy touchline like a phantom before whipping lethal crosses into the box.'",
+      "traits": ["Runs With Ball Often", "Curls Ball", "Knocks Ball Past Opponent"],
+      "unique_skills": ["Welsh Wizard Dribble"],
+      "attr_overrides": {
+        "dribbling": 96, "crossing": 95, "flair": 94, "technique": 93,
+        "agility": 91, "balance": 92, "natural_fitness": 98, "stamina": 90, "passing": 86
+      }
+    },
+    {
+      "first_name": "Sandy", "last_name": "Turnbull", "nation_code": "ENG",
+      "preferred_club_short": "MNU", "squad_status": "senior",
+      "age": 24, "height_cm": 175, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 164, "pa": 178, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Ferocious Scottish-born inside-forward spearheading the 1908 title charge.",
+      "press_report": "Sporting Chronicle (1908): 'Relentless in the penalty area and deadly when latching onto Meredith's deliveries.'",
+      "traits": ["Places Shots", "Moves Into Channels"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "finishing": 89, "off_the_ball": 88, "aggression": 86, "composure": 85, "pace": 84, "acceleration": 85
+      }
+    },
+    {
+      "first_name": "Steve", "last_name": "Bloomer", "nation_code": "ENG",
+      "preferred_club_short": "DER", "squad_status": "senior",
+      "age": 34, "height_cm": 175, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 172, "pa": 182, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — 'The Destroying Angel', England's most lethal early goalscorer (317 league goals).",
+      "press_report": "The Football Field (1908): 'Deceptively pale and slight, yet his low daisy-cutter shots find the bottom corner before any goalkeeper can react.'",
+      "traits": ["Places Shots", "Tries First Time Shots", "Likes to Beat Offside Trap"],
+      "unique_skills": ["Bloomer's Clinical Eye"],
+      "attr_overrides": {
+        "finishing": 97, "composure": 95, "anticipation": 94, "off_the_ball": 93,
+        "first_touch": 89, "technique": 88, "decisions": 89
+      }
+    },
+    {
+      "first_name": "Vivian", "last_name": "Woodward", "nation_code": "ENG",
+      "preferred_club_short": "TOT", "squad_status": "senior",
+      "age": 29, "height_cm": 182, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 170, "pa": 180, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Captain of the 1908 Olympic Gold Medal Britain squad; archetype of the elegant centre-forward.",
+      "press_report": "The Times (1908): 'An amateur gentleman who plays with aristocratic grace, immaculate heading, and unselfish link-up play.'",
+      "traits": ["Places Shots", "Plays One-Twos", "Moves Into Channels"],
+      "unique_skills": ["Gentleman's Aerial Timing"],
+      "attr_overrides": {
+        "finishing": 92, "heading": 93, "off_the_ball": 92, "teamwork": 94,
+        "leadership": 93, "composure": 91, "passing": 85, "first_touch": 88
+      }
+    },
+    {
+      "first_name": "Leigh Richmond", "last_name": "Roose", "nation_code": "ENG",
+      "preferred_club_short": "STK", "squad_status": "senior",
+      "age": 30, "height_cm": 186, "preferred_foot": "Right",
+      "primary_position": "GK", "secondary_positions": "",
+      "ca": 162, "pa": 172, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Eccentric Welsh international who invented the modern Sweeper Keeper role.",
+      "press_report": "Daily Mirror (1908): 'Audaciously charges thirty yards off his line to clear danger — his flair literally forced the FA to change the handball rule.'",
+      "traits": [],
+      "unique_skills": ["Pioneer Sweeper Rush"],
+      "attr_overrides": {
+        "gk_reflexes": 91, "gk_one_on_ones": 93, "gk_aerial_reach": 88, "gk_handling": 85,
+        "bravery": 95, "flair": 92, "agility": 89, "acceleration": 80
+      }
+    },
+    {
+      "first_name": "Sam", "last_name": "Hardy", "nation_code": "ENG",
+      "preferred_club_short": "LIV", "squad_status": "senior",
+      "age": 25, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "GK", "secondary_positions": "",
+      "ca": 168, "pa": 180, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — 'Safe and Steady Sam', master of positional goalkeeping at Anfield.",
+      "press_report": "Liverpool Echo (1908): 'Rarely dives dramatically because his anticipation places him exactly where the heavy leather ball is struck.'",
+      "traits": [],
+      "unique_skills": [],
+      "attr_overrides": {
+        "gk_handling": 94, "gk_reflexes": 89, "gk_one_on_ones": 88, "positioning": 95,
+        "concentration": 94, "composure": 93, "anticipation": 92
+      }
+    },
+    {
+      "first_name": "Bob", "last_name": "Crompton", "nation_code": "ENG",
+      "preferred_club_short": "BLB", "squad_status": "senior",
+      "age": 28, "height_cm": 175, "preferred_foot": "Right",
+      "primary_position": "DR", "secondary_positions": "DC",
+      "ca": 168, "pa": 178, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — England's record-capped full-back and defensive organizer.",
+      "press_report": "Lancashire Daily Post (1908): 'Calm, ruthless in the tackle, and never beaten on the outside — the gold standard of Edwardian full-backs.'",
+      "traits": ["Marks Opponent Tightly", "Stays Back At All Times"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "tackling": 93, "marking": 92, "positioning": 93, "leadership": 94,
+        "anticipation": 91, "concentration": 91, "strength": 86
+      }
+    },
+    {
+      "first_name": "Alf", "last_name": "Common", "nation_code": "ENG",
+      "preferred_club_short": "MID", "squad_status": "senior",
+      "age": 28, "height_cm": 177, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "ST",
+      "ca": 158, "pa": 168, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — World football's first £1,000 transfer (1905), creative inside-forward.",
+      "press_report": "Northern Echo (1908): 'The thousand-pound man continues to unlock defences with clever through-balls and tireless work rate.'",
+      "traits": ["Tries Killer Balls Often", "Plays One-Twos"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "passing": 86, "vision": 87, "finishing": 83, "first_touch": 85, "work_rate": 88
+      }
+    },
+    {
+      "first_name": "Jimmy", "last_name": "Hogan", "nation_code": "ENG",
+      "preferred_club_short": "FUL", "squad_status": "senior",
+      "age": 25, "height_cm": 173, "preferred_foot": "Right",
+      "primary_position": "MC", "secondary_positions": "AMC",
+      "ca": 155, "pa": 172, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Tactical prophet of short passing triangles who later inspired European Total Football.",
+      "press_report": "London Sporting Life (1908): 'Preaches carpet football and intelligent movement in an era of hoof-and-rush.'",
+      "traits": ["Dictates Tempo", "Plays One-Twos", "Tries Killer Balls Often"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "passing": 90, "vision": 92, "decisions": 91, "technique": 88, "teamwork": 92, "first_touch": 89
+      }
+    },
+    {
+      "first_name": "George", "last_name": "Hilsdon", "nation_code": "ENG",
+      "preferred_club_short": "CHE", "squad_status": "senior",
+      "age": 22, "height_cm": 180, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 160, "pa": 176, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — 'Gatling Gun' Hilsdon, explosive West London centre-forward.",
+      "press_report": "West London Press (1908): 'Nicknamed Gatling Gun for his ferocious right-footed drives that terrorize keepers.'",
+      "traits": ["Shoots With Power"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "finishing": 88, "long_shots": 90, "strength": 86, "bravery": 87, "heading": 85
+      }
+    },
+    {
+      "first_name": "Charlie", "last_name": "Buchan", "nation_code": "ENG",
+      "preferred_club_short": "ARS", "squad_status": "u18",
+      "age": 16, "height_cm": 185, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 124, "pa": 184, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Teenage Woolwich prodigy destined to become a legendary goalscorer & tactician.",
+      "press_report": "Kentish Independent (1908): 'Tall, clever with both feet, and already displays the football brain of a seasoned captain.'",
+      "traits": ["Dictates Tempo", "Places Shots"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "vision": 84, "decisions": 85, "finishing": 80, "first_touch": 82, "leadership": 86
+      }
+    },
+    {
+      "first_name": "Hughie", "last_name": "Gallacher", "nation_code": "ENG",
+      "preferred_club_short": "NEW", "squad_status": "u15",
+      "age": 14, "height_cm": 165, "preferred_foot": "Either",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 108, "pa": 192, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — Fiery diminutive Scottish striker with dazzling two-footed finishing.",
+      "press_report": "Tyneside Scout Letter (1908): 'Tiny frame, enormous heart — weaves past bigger boys effortlessly and shoots with either boot.'",
+      "traits": ["Runs With Ball Often", "Places Shots", "Moves Into Channels"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "dribbling": 82, "agility": 88, "balance": 90, "finishing": 81, "determination": 95, "bravery": 92
+      }
+    },
+    {
+      "first_name": "Dixie", "last_name": "Dean", "nation_code": "ENG",
+      "preferred_club_short": "EVE", "squad_status": "u15",
+      "age": 14, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 112, "pa": 196, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — Future 60-goal-a-season heading phenomenon from Merseyside.",
+      "press_report": "Mersey Academy Scout (1908): 'Unbelievable leap and timing in the air — strikes headers with the velocity of a kicked ball.'",
+      "traits": ["Likes to Beat Offside Trap", "Places Shots"],
+      "unique_skills": ["Gentleman's Aerial Timing"],
+      "attr_overrides": {
+        "heading": 92, "jumping_reach": 90, "finishing": 84, "off_the_ball": 85, "bravery": 92, "strength": 82
+      }
+    },
+    {
+      "first_name": "Joan", "last_name": "Gamper", "nation_code": "ESP",
+      "preferred_club_short": "BAR", "squad_status": "senior",
+      "age": 30, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 158, "pa": 168, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Swiss-Catalan founder & prolific forward of Blaugrana.",
+      "press_report": "Mundo Deportivo (1908): 'The heart and soul of Catalan football — combines fierce leadership with a clinical eye for goal.'",
+      "traits": ["Shoots With Power", "Plays One-Twos"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "leadership": 96, "determination": 95, "finishing": 87, "passing": 82, "strength": 84
+      }
+    },
+    {
+      "first_name": "Rafael", "last_name": "Moreno Pichichi", "nation_code": "ESP",
+      "preferred_club_short": "ATH", "squad_status": "u18",
+      "age": 16, "height_cm": 170, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AML",
+      "ca": 136, "pa": 190, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Legendary Basque striker whose nickname became Spain's top scorer trophy.",
+      "press_report": "El Nervión (1908): 'Wearing his trademark white handkerchief around his head, young Pichichi is unstoppable inside the penalty area.'",
+      "traits": ["Tries First Time Shots", "Places Shots", "Moves Into Channels"],
+      "unique_skills": ["Pichichi Box Instinct"],
+      "attr_overrides": {
+        "finishing": 88, "anticipation": 90, "off_the_ball": 90, "agility": 88, "composure": 86, "determination": 92
+      }
+    },
+    {
+      "first_name": "Paulino", "last_name": "Alcantara", "nation_code": "ESP",
+      "preferred_club_short": "BAR", "squad_status": "u15",
+      "age": 14, "height_cm": 172, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMR",
+      "ca": 122, "pa": 194, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — 'El Romperredes' (The Net-Breaker), prodigy who debuted for Barcelona at 15.",
+      "press_report": "La Vanguardia (1908): 'A slender teenager who strikes the ball so violently that goal nets tremble.'",
+      "traits": ["Shoots With Power", "Tries First Time Shots"],
+      "unique_skills": ["Net-Breaker Volley"],
+      "attr_overrides": {
+        "finishing": 86, "long_shots": 88, "technique": 85, "acceleration": 86, "pace": 85, "composure": 84
+      }
+    },
+    {
+      "first_name": "Santiago", "last_name": "Bernabeu", "nation_code": "ESP",
+      "preferred_club_short": "RMA", "squad_status": "u15",
+      "age": 14, "height_cm": 180, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 110, "pa": 180, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — Young Madrid forward with towering leadership destined to shape club history.",
+      "press_report": "Madrid Sport (1908): 'A natural-born leader in the academy who organizes older teammates and battles for every ball.'",
+      "traits": ["Shoots With Power"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "leadership": 94, "determination": 93, "bravery": 88, "finishing": 78, "heading": 80
+      }
+    },
+    {
+      "first_name": "Ricardo", "last_name": "Zamora", "nation_code": "ESP",
+      "preferred_club_short": "ESP", "squad_status": "u15",
+      "age": 14, "height_cm": 184, "preferred_foot": "Right",
+      "primary_position": "GK", "secondary_positions": "",
+      "ca": 118, "pa": 195, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — 'El Divino', future benchmark for all Spanish goalkeepers.",
+      "press_report": "Catalan Youth Gazette (1908): 'Cat-like reflexes and fearless command of his box even against senior strikers.'",
+      "traits": [],
+      "unique_skills": ["Divine Zamora Reflex"],
+      "attr_overrides": {
+        "gk_reflexes": 88, "gk_one_on_ones": 87, "gk_handling": 84, "bravery": 92, "agility": 88, "leadership": 86
+      }
+    },
+    {
+      "first_name": "Renzo", "last_name": "De Vecchi", "nation_code": "ITA",
+      "preferred_club_short": "ACM", "squad_status": "u15",
+      "age": 14, "height_cm": 176, "preferred_foot": "Left",
+      "primary_position": "DL", "secondary_positions": "DC,WBL",
+      "ca": 124, "pa": 191, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — 'Il Figlio di Dio' (Son of God), Italy's youngest-ever senior international at 16.",
+      "press_report": "La Gazzetta dello Sport (1908): 'Already plays left-back with an uncanny, serene elegance rarely seen in veterans.'",
+      "traits": ["Dictates Tempo", "Marks Opponent Tightly"],
+      "unique_skills": ["Son of God Composure"],
+      "attr_overrides": {
+        "composure": 90, "positioning": 86, "tackling": 84, "passing": 84, "decisions": 88, "anticipation": 87
+      }
+    },
+    {
+      "first_name": "Virgilio", "last_name": "Fossati", "nation_code": "ITA",
+      "preferred_club_short": "INT", "squad_status": "senior",
+      "age": 19, "height_cm": 179, "preferred_foot": "Right",
+      "primary_position": "DM", "secondary_positions": "MC",
+      "ca": 154, "pa": 182, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — First captain & foundational midfield general of the newly-formed Nerazzurri (founded 1908).",
+      "press_report": "Corriere della Sera (1908): 'At just nineteen, Fossati commands Inter's midfield with intelligence, stamina, and fearless tackling.'",
+      "traits": ["Dictates Tempo", "Marks Opponent Tightly"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "leadership": 92, "tackling": 86, "positioning": 86, "passing": 85, "stamina": 89, "determination": 91
+      }
+    },
+    {
+      "first_name": "Luigi", "last_name": "Cevenini", "nation_code": "ITA",
+      "preferred_club_short": "ACM", "squad_status": "u15",
+      "age": 14, "height_cm": 174, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "ST,MC",
+      "ca": 114, "pa": 185, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Youth Prodigy — 'Zizi', brilliant Lombard inside-forward and prolific scorer.",
+      "press_report": "Milan Sport (1908): 'Quick feet, razor passing, and an instinct for arriving late in the penalty box.'",
+      "traits": ["Arrives Late in Opponent's Area", "Plays One-Twos"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "dribbling": 82, "finishing": 81, "passing": 82, "vision": 83, "technique": 84
+      }
+    },
+    {
+      "first_name": "Gottfried", "last_name": "Fuchs", "nation_code": "GER",
+      "preferred_club_short": "MUN", "squad_status": "senior",
+      "age": 19, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 156, "pa": 186, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Record-breaking German centre-forward (famous for 10 goals in a single international).",
+      "press_report": "Kicker Pioneer Archive (1908): 'Blistering anticipation and ruthless two-footed finishing inside the box.'",
+      "traits": ["Places Shots", "Likes to Beat Offside Trap"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "finishing": 91, "off_the_ball": 89, "composure": 87, "pace": 84, "anticipation": 88
+      }
+    },
+    {
+      "first_name": "Julius", "last_name": "Hirsch", "nation_code": "GER",
+      "preferred_club_short": "SGE", "squad_status": "u18",
+      "age": 16, "height_cm": 172, "preferred_foot": "Left",
+      "primary_position": "AML", "secondary_positions": "AMC,ST",
+      "ca": 132, "pa": 184, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Dynamic left-footed German inside-left with blistering shot power.",
+      "press_report": "Süddeutsche Sportzeitung (1908): 'Tireless left-sided attacker whose wicked left boot punishes any space outside the box.'",
+      "traits": ["Shoots With Power", "Cuts Inside From Both Wings"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "long_shots": 86, "finishing": 83, "dribbling": 82, "stamina": 87, "work_rate": 89
+      }
+    },
+    {
+      "first_name": "Adolf", "last_name": "Jager", "nation_code": "GER",
+      "preferred_club_short": "HSV", "squad_status": "senior",
+      "age": 19, "height_cm": 177, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "ST,MC",
+      "ca": 154, "pa": 183, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Elegant Hamburg playmaker regarded as Germany's finest early technician.",
+      "press_report": "Hamburger Sport (1908): 'Maestro of the short pass with effortless close control even on heavy northern turf.'",
+      "traits": ["Dictates Tempo", "Tries Killer Balls Often", "Curls Ball"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "technique": 90, "passing": 89, "vision": 89, "first_touch": 88, "composure": 87
+      }
+    },
+    {
+      "first_name": "Gabriel", "last_name": "Hanot", "nation_code": "FRA",
+      "preferred_club_short": "PSG", "squad_status": "senior",
+      "age": 19, "height_cm": 180, "preferred_foot": "Right",
+      "primary_position": "DC", "secondary_positions": "DM",
+      "ca": 150, "pa": 178, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Intelligent French defender who later envisioned the European Cup & Ballon d'Or.",
+      "press_report": "L'Auto (1908): 'A cerebral defender who reads the match two moves ahead of every attacker.'",
+      "traits": ["Dictates Tempo"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "decisions": 91, "vision": 88, "positioning": 87, "leadership": 90, "passing": 84, "tackling": 83
+      }
+    },
+    {
+      "first_name": "Eugene", "last_name": "Maes", "nation_code": "FRA",
+      "preferred_club_short": "OM", "squad_status": "u18",
+      "age": 18, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 144, "pa": 182, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — Prolific early French international centre-forward.",
+      "press_report": "L'Auto (1908): 'Explosive off the mark and devastating in the air — France's brightest young striker.'",
+      "traits": ["Moves Into Channels", "Places Shots"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "finishing": 86, "heading": 86, "pace": 85, "off_the_ball": 85, "bravery": 86
+      }
+    },
+    {
+      "first_name": "Arthur", "last_name": "Friedenreich", "nation_code": "BRA",
+      "preferred_club_short": "VAL", "squad_status": "u18",
+      "age": 16, "height_cm": 170, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC,AMR",
+      "ca": 144, "pa": 196, "origin_pack": "pioneers_1908",
+      "pack_notes": "1908 Pioneer — 'El Tigre', Brazil's first legendary goal-scoring artist and samba dribble pioneer.",
+      "press_report": "São Paulo Athletic Review (1908): 'Unbelievable feints, lightning balance, and curling strikes unlike anything seen in Europe.'",
+      "traits": ["Runs With Ball Often", "Curls Ball", "Places Shots"],
+      "unique_skills": ["El Tigre Samba"],
+      "attr_overrides": {
+        "dribbling": 92, "flair": 94, "finishing": 89, "technique": 91,
+        "agility": 91, "balance": 90, "acceleration": 89
+      }
+    }
+  ]
+}

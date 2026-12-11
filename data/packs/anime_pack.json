@@ -1,0 +1,568 @@
+{
+  "pack_name": "The Football — Anime/Manga Season 1 Pack (1-100 Scale + Unique Skills)",
+  "version": "2.0",
+  "sources": ["blue_lock", "ao_ashi", "captain_tsubasa"],
+  "players": [
+    {
+      "first_name": "Yoichi", "last_name": "Isagi", "nation_code": "JPN",
+      "preferred_club_short": "MUN", "squad_status": "senior",
+      "age": 17, "height_cm": 175, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC,AMR",
+      "ca": 142, "pa": 194, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Spatial Awareness (Meta Vision) & Direct Shot finisher",
+      "press_report": "Kicker Scout Report: 'Unrivaled spatial IQ; finds blind spots defenders do not even realize exist before firing first-time volleys.'",
+      "traits": ["Tries First Time Shots", "Moves Into Channels", "Plays One-Twos", "Arrives Late in Opponent's Area"],
+      "unique_skills": ["Meta Vision", "Direct Shot"],
+      "attr_overrides": {
+        "vision": 95, "anticipation": 96, "off_the_ball": 95, "decisions": 91,
+        "composure": 86, "finishing": 82, "first_touch": 82, "passing": 78,
+        "determination": 95, "teamwork": 78, "work_rate": 86, "acceleration": 76, "pace": 73
+      }
+    },
+    {
+      "first_name": "Rin", "last_name": "Itoshi", "nation_code": "JPN",
+      "preferred_club_short": "PSG", "squad_status": "senior",
+      "age": 17, "height_cm": 186, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC,AML",
+      "ca": 150, "pa": 196, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Clinical puppet-master striker with dead-ball precision",
+      "press_report": "L'Équipe Analyst: 'Complete modern forward with surgical curling precision, elite spatial manipulation, and ice-cold finishing.'",
+      "traits": ["Curls Ball", "Places Shots", "Tries Killer Balls Often", "Hits Free Kicks With Power"],
+      "unique_skills": ["Meta Vision"],
+      "attr_overrides": {
+        "finishing": 91, "technique": 94, "free_kick": 92, "long_shots": 88,
+        "vision": 90, "anticipation": 90, "composure": 90, "dribbling": 86,
+        "passing": 82, "first_touch": 87, "determination": 94, "pace": 81, "acceleration": 82
+      }
+    },
+    {
+      "first_name": "Meguru", "last_name": "Bachira", "nation_code": "JPN",
+      "preferred_club_short": "BAR", "squad_status": "senior",
+      "age": 17, "height_cm": 176, "preferred_foot": "Right",
+      "primary_position": "AML", "secondary_positions": "AMR,AMC",
+      "ca": 140, "pa": 188, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Unpredictable elastic dribbler & creative wide playmaker",
+      "press_report": "Sport Catalonia: 'Plays with pure joy and rhythmic elastic feints that embarrass even veteran full-backs.'",
+      "traits": ["Runs With Ball Often", "Cuts Inside From Both Wings", "Tries Killer Balls Often", "Plays One-Twos"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "dribbling": 95, "flair": 98, "agility": 94, "first_touch": 90,
+        "technique": 91, "crossing": 81, "passing": 81, "vision": 82,
+        "acceleration": 86, "balance": 90, "finishing": 68
+      }
+    },
+    {
+      "first_name": "Seishiro", "last_name": "Nagi", "nation_code": "JPN",
+      "preferred_club_short": "MCI", "squad_status": "senior",
+      "age": 17, "height_cm": 190, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "ST,AMR",
+      "ca": 142, "pa": 193, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Generational ball-trapping genius & instinctive volleyer",
+      "press_report": "Manchester Football Chronicle: 'Possesses the softest first touch seen in decades — kills 40-yard passes dead in mid-air.'",
+      "traits": ["Tries First Time Shots", "Places Shots", "Attempts Overhead Kicks"],
+      "unique_skills": ["Trapping Genius"],
+      "attr_overrides": {
+        "first_touch": 99, "technique": 95, "flair": 95, "finishing": 87,
+        "balance": 91, "agility": 86, "composure": 86, "off_the_ball": 76,
+        "work_rate": 52, "determination": 62, "jumping_reach": 82
+      }
+    },
+    {
+      "first_name": "Sae", "last_name": "Itoshi", "nation_code": "JPN",
+      "preferred_club_short": "RMA", "squad_status": "senior",
+      "age": 18, "height_cm": 180, "preferred_foot": "Left",
+      "primary_position": "AMC", "secondary_positions": "MC,AMR",
+      "ca": 159, "pa": 196, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — New Generation World XI deep & advanced playmaker",
+      "press_report": "Marca Dossier: 'A cold, ruthless metronome whose counter-dribbling and thread-the-needle passes slice entire defences apart.'",
+      "traits": ["Tries Killer Balls Often", "Dictates Tempo", "Curls Ball", "Switches Ball to Other Flank"],
+      "unique_skills": ["Meta Vision"],
+      "attr_overrides": {
+        "passing": 96, "vision": 96, "technique": 95, "first_touch": 94,
+        "composure": 95, "decisions": 92, "dribbling": 88, "flair": 90,
+        "free_kick": 86, "anticipation": 91, "finishing": 77
+      }
+    },
+    {
+      "first_name": "Michael", "last_name": "Kaiser", "nation_code": "GER",
+      "preferred_club_short": "MUN", "squad_status": "senior",
+      "age": 19, "height_cm": 186, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMC",
+      "ca": 161, "pa": 196, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — New Generation World XI striker with blistering swing speed",
+      "press_report": "Bavarian Football Review: 'His Kaiser Impact leg-swing leaves keepers frozen on the line; combines lethal power with Meta Vision.'",
+      "traits": ["Shoots With Power", "Tries First Time Shots", "Likes to Beat Offside Trap", "Places Shots"],
+      "unique_skills": ["Kaiser Impact", "Meta Vision"],
+      "attr_overrides": {
+        "finishing": 96, "technique": 91, "composure": 91, "off_the_ball": 92,
+        "anticipation": 91, "long_shots": 89, "acceleration": 86, "pace": 86,
+        "vision": 87, "decisions": 86, "first_touch": 86
+      }
+    },
+    {
+      "first_name": "Hyoma", "last_name": "Chigiri", "nation_code": "JPN",
+      "preferred_club_short": "MCI", "squad_status": "senior",
+      "age": 17, "height_cm": 177, "preferred_foot": "Right",
+      "primary_position": "AML", "secondary_positions": "DL,WBL,ML",
+      "ca": 138, "pa": 184, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Blistering flank speedster cutting in from the left half-space",
+      "press_report": "Athletic Scouting Desk: 'Raw Olympic-grade sprint speed paired with an increasingly dangerous curling finish from his golden zone.'",
+      "traits": ["Knocks Ball Past Opponent", "Cuts Inside From Both Wings", "Runs With Ball Often"],
+      "unique_skills": ["Godspeed Wing"],
+      "attr_overrides": {
+        "pace": 99, "acceleration": 98, "dribbling": 82, "crossing": 77,
+        "finishing": 77, "agility": 87, "off_the_ball": 82, "natural_fitness": 66, "stamina": 77
+      }
+    },
+    {
+      "first_name": "Shoei", "last_name": "Barou", "nation_code": "JPN",
+      "preferred_club_short": "JUV", "squad_status": "senior",
+      "age": 18, "height_cm": 187, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AML",
+      "ca": 143, "pa": 188, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Dominant physical striker with ferocious mid-range shooting",
+      "press_report": "Tuttosport: 'An unapologetic predator who bullies centre-backs with chop-feints and thunderous 28-meter drives.'",
+      "traits": ["Shoots With Power", "Runs With Ball Often", "Cuts Inside From Both Wings"],
+      "unique_skills": ["Tiger Shot"],
+      "attr_overrides": {
+        "strength": 92, "finishing": 91, "long_shots": 90, "dribbling": 85,
+        "determination": 96, "aggression": 87, "bravery": 87, "teamwork": 46,
+        "pace": 81, "balance": 87, "composure": 77
+      }
+    },
+    {
+      "first_name": "Reo", "last_name": "Mikage", "nation_code": "JPN",
+      "preferred_club_short": "MCI", "squad_status": "senior",
+      "age": 17, "height_cm": 185, "preferred_foot": "Right",
+      "primary_position": "MC", "secondary_positions": "DM,DC,AMC",
+      "ca": 138, "pa": 185, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Complete chameleon box-to-box midfielder",
+      "press_report": "England Scouting Journal: 'Can seamlessly play centre-back, anchor, or playmaker — copies elite techniques on the fly.'",
+      "traits": ["Plays One-Twos", "Tries Killer Balls Often"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "passing": 82, "vision": 83, "technique": 82, "tackling": 78,
+        "dribbling": 77, "decisions": 82, "anticipation": 82, "teamwork": 86,
+        "stamina": 83, "work_rate": 83, "first_touch": 82
+      }
+    },
+    {
+      "first_name": "Oliver", "last_name": "Aiku", "nation_code": "JPN",
+      "preferred_club_short": "JUV", "squad_status": "senior",
+      "age": 19, "height_cm": 190, "preferred_foot": "Right",
+      "primary_position": "DC", "secondary_positions": "DM",
+      "ca": 145, "pa": 187, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Commanding modern ball-playing centre-back & captain",
+      "press_report": "La Gazzetta: 'Dominates every aerial duel and reads strikers' angles with rare composure and defensive leadership.'",
+      "traits": ["Marks Opponent Tightly"],
+      "unique_skills": ["Meta Vision"],
+      "attr_overrides": {
+        "marking": 87, "tackling": 87, "positioning": 88, "anticipation": 91,
+        "jumping_reach": 91, "heading": 87, "strength": 88, "leadership": 91,
+        "bravery": 87, "composure": 82, "passing": 77
+      }
+    },
+    {
+      "first_name": "Gin", "last_name": "Gagamaru", "nation_code": "JPN",
+      "preferred_club_short": "MUN", "squad_status": "senior",
+      "age": 17, "height_cm": 191, "preferred_foot": "Right",
+      "primary_position": "GK", "secondary_positions": "",
+      "ca": 136, "pa": 184, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Acrobatic reflex sweeper-keeper",
+      "press_report": "Bavarian Scout Report: 'Unorthodox, primal reflexes — pulls off impossible handstand and scorpion stops.'",
+      "traits": [],
+      "unique_skills": [],
+      "attr_overrides": {
+        "gk_reflexes": 95, "gk_one_on_ones": 87, "gk_aerial_reach": 82, "gk_handling": 77,
+        "agility": 95, "bravery": 92, "jumping_reach": 87, "anticipation": 82
+      }
+    },
+    {
+      "first_name": "Ryusei", "last_name": "Shidou", "nation_code": "JPN",
+      "preferred_club_short": "PSG", "squad_status": "senior",
+      "age": 18, "height_cm": 185, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 147, "pa": 190, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Instinctive penalty-box predator with acrobatic finishing",
+      "press_report": "France Football: 'Volatile and electric — can score bicycle kicks with his back to goal without ever looking up.'",
+      "traits": ["Attempts Overhead Kicks", "Tries First Time Shots", "Moves Into Channels"],
+      "unique_skills": ["Direct Shot"],
+      "attr_overrides": {
+        "finishing": 92, "flair": 95, "agility": 91, "off_the_ball": 91,
+        "anticipation": 87, "bravery": 92, "aggression": 92, "jumping_reach": 87,
+        "strength": 82, "acceleration": 82, "composure": 81
+      }
+    },
+    {
+      "first_name": "Julian", "last_name": "Loki", "nation_code": "FRA",
+      "preferred_club_short": "PSG", "squad_status": "senior",
+      "age": 18, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMR,AML",
+      "ca": 165, "pa": 197, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — French prodigy with world-class acceleration & composure",
+      "press_report": "L'Équipe: 'Defies physics with his first three steps — already regarded among Europe's deadliest forwards at 18.'",
+      "traits": ["Knocks Ball Past Opponent", "Likes to Beat Offside Trap", "Places Shots"],
+      "unique_skills": ["Godspeed Wing"],
+      "attr_overrides": {
+        "pace": 99, "acceleration": 99, "dribbling": 91, "finishing": 90,
+        "composure": 87, "off_the_ball": 91, "agility": 91, "first_touch": 87
+      }
+    },
+    {
+      "first_name": "Don", "last_name": "Lorenzo", "nation_code": "ITA",
+      "preferred_club_short": "JUV", "squad_status": "senior",
+      "age": 20, "height_cm": 190, "preferred_foot": "Right",
+      "primary_position": "DC", "secondary_positions": "DM",
+      "ca": 155, "pa": 190, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — New Generation World XI ace-killer ball-carrying libero",
+      "press_report": "Corriere dello Sport: 'Shuts down world-class number nines single-handedly before ghosting forward like a midfielder.'",
+      "traits": ["Marks Opponent Tightly", "Runs With Ball Often"],
+      "unique_skills": ["Son of God Composure"],
+      "attr_overrides": {
+        "marking": 96, "tackling": 92, "anticipation": 91, "positioning": 92,
+        "dribbling": 87, "agility": 86, "composure": 87, "decisions": 87,
+        "passing": 82, "concentration": 87
+      }
+    },
+    {
+      "first_name": "Yo", "last_name": "Hiori", "nation_code": "JPN",
+      "preferred_club_short": "MUN", "squad_status": "u18",
+      "age": 17, "height_cm": 183, "preferred_foot": "Left",
+      "primary_position": "MC", "secondary_positions": "AMC,DR,AMR",
+      "ca": 134, "pa": 185, "origin_pack": "blue_lock",
+      "pack_notes": "Blue Lock — Left-footed deep playmaker with pinpoint long diagonals",
+      "press_report": "German Youth Observer: 'Laser-guided left foot and serene tempo control under fierce pressing.'",
+      "traits": ["Tries Killer Balls Often", "Switches Ball to Other Flank", "Dictates Tempo"],
+      "unique_skills": ["Meta Vision"],
+      "attr_overrides": {
+        "passing": 91, "vision": 91, "crossing": 87, "technique": 87,
+        "composure": 87, "first_touch": 83, "decisions": 83, "anticipation": 82
+      }
+    },
+    {
+      "first_name": "Ashito", "last_name": "Aoi", "nation_code": "JPN",
+      "preferred_club_short": "ARS", "squad_status": "u15",
+      "age": 15, "height_cm": 171, "preferred_foot": "Right",
+      "primary_position": "DL", "secondary_positions": "WBL,MC,ST",
+      "ca": 122, "pa": 193, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — U15 Academy prodigy with panoramic bird's-eye pitch vision",
+      "press_report": "Youth Academy Technical Report: 'Raw technically at 15, yet possesses a once-in-a-century panoramic map of all 22 players — ideal Inverted Wing-Back.'",
+      "traits": ["Dictates Tempo", "Plays One-Twos", "Gets Forward Whenever Possible", "Tries Killer Balls Often"],
+      "unique_skills": ["Bird's-Eye View"],
+      "attr_overrides": {
+        "vision": 96, "anticipation": 92, "decisions": 87, "positioning": 82,
+        "off_the_ball": 87, "teamwork": 91, "work_rate": 91, "determination": 96,
+        "passing": 77, "first_touch": 72, "tackling": 68, "stamina": 83
+      }
+    },
+    {
+      "first_name": "Haruhisa", "last_name": "Kuribayashi", "nation_code": "JPN",
+      "preferred_club_short": "BAR", "squad_status": "senior",
+      "age": 18, "height_cm": 176, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "MC,DM",
+      "ca": 151, "pa": 195, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — Complete technical conductor & generational midfield mastermind",
+      "press_report": "El País Football Desk: 'Dictates five-lane positional play with supreme economy of motion and instant spatial recall.'",
+      "traits": ["Dictates Tempo", "Tries Killer Balls Often", "Plays One-Twos"],
+      "unique_skills": ["Bird's-Eye View"],
+      "attr_overrides": {
+        "passing": 92, "vision": 95, "first_touch": 92, "technique": 92,
+        "decisions": 92, "composure": 92, "dribbling": 87, "anticipation": 91,
+        "teamwork": 87, "determination": 91
+      }
+    },
+    {
+      "first_name": "Demian", "last_name": "Cant", "nation_code": "ARG",
+      "preferred_club_short": "BAR", "squad_status": "u18",
+      "age": 17, "height_cm": 182, "preferred_foot": "Left",
+      "primary_position": "ST", "secondary_positions": "AMC,AMR",
+      "ca": 149, "pa": 196, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — La Masia-style complete forward with devastating intelligence",
+      "press_report": "Catalan Youth Dossier: 'Overwhelming blend of physical power, silken control, and tactical ruthlessness.'",
+      "traits": ["Places Shots", "Tries Killer Balls Often", "Moves Into Channels"],
+      "unique_skills": ["Bird's-Eye View"],
+      "attr_overrides": {
+        "finishing": 91, "dribbling": 91, "technique": 91, "composure": 91,
+        "vision": 87, "decisions": 91, "first_touch": 91, "acceleration": 87,
+        "strength": 82, "off_the_ball": 91
+      }
+    },
+    {
+      "first_name": "Nagisa", "last_name": "Akutsu", "nation_code": "JPN",
+      "preferred_club_short": "BVB", "squad_status": "senior",
+      "age": 18, "height_cm": 184, "preferred_foot": "Right",
+      "primary_position": "DC", "secondary_positions": "DM",
+      "ca": 139, "pa": 184, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — Dominant, fierce ball-playing centre-back and vocal organizer",
+      "press_report": "Ruhr Scouting Report: 'Fierce competitor who dominates physical duels and drives the entire defensive line forward.'",
+      "traits": ["Marks Opponent Tightly"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "strength": 87, "jumping_reach": 87, "heading": 87, "tackling": 83,
+        "marking": 83, "aggression": 91, "bravery": 91, "leadership": 87,
+        "determination": 91, "positioning": 83
+      }
+    },
+    {
+      "first_name": "Ren", "last_name": "Kitano", "nation_code": "JPN",
+      "preferred_club_short": "BVB", "squad_status": "u18",
+      "age": 17, "height_cm": 177, "preferred_foot": "Right",
+      "primary_position": "DM", "secondary_positions": "MC",
+      "ca": 138, "pa": 187, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — High-IQ deep-lying playmaker with elite spatial reading",
+      "press_report": "Youth Tactical Review: 'Controls the entire midfield tempo with panoramic scanning and fearless composure.'",
+      "traits": ["Dictates Tempo", "Switches Ball to Other Flank", "Tries Killer Balls Often"],
+      "unique_skills": ["Bird's-Eye View"],
+      "attr_overrides": {
+        "vision": 92, "anticipation": 91, "passing": 87, "positioning": 87,
+        "decisions": 87, "composure": 87, "tackling": 77, "teamwork": 87
+      }
+    },
+    {
+      "first_name": "Yuma", "last_name": "Motoki", "nation_code": "JPN",
+      "preferred_club_short": "ARS", "squad_status": "u18",
+      "age": 17, "height_cm": 173, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMR,AML",
+      "ca": 133, "pa": 180, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — Relentless pressing forward with sharp off-the-ball instincts",
+      "press_report": "Academy Scout: 'Instinctive runner who hounds centre-backs non-stop and finishes smart cut-backs.'",
+      "traits": ["Moves Into Channels", "Likes to Beat Offside Trap"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "off_the_ball": 87, "anticipation": 87, "pace": 86, "acceleration": 87,
+        "work_rate": 87, "finishing": 77, "agility": 83, "determination": 87
+      }
+    },
+    {
+      "first_name": "Keiji", "last_name": "Togashi", "nation_code": "JPN",
+      "preferred_club_short": "ACM", "squad_status": "u18",
+      "age": 17, "height_cm": 183, "preferred_foot": "Right",
+      "primary_position": "DC", "secondary_positions": "DR",
+      "ca": 130, "pa": 178, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — Tenacious stopper with aerial prowess and tactical grit",
+      "press_report": "Milan Youth Dossier: 'Courageous, physically imposing defender growing rapidly in tactical positioning.'",
+      "traits": ["Marks Opponent Tightly"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "heading": 86, "jumping_reach": 83, "tackling": 82, "marking": 82,
+        "bravery": 87, "determination": 91, "positioning": 81
+      }
+    },
+    {
+      "first_name": "Soichiro", "last_name": "Tachibana", "nation_code": "JPN",
+      "preferred_club_short": "ARS", "squad_status": "u15",
+      "age": 15, "height_cm": 169, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AML",
+      "ca": 115, "pa": 176, "origin_pack": "ao_ashi",
+      "pack_notes": "Ao Ashi — Agile U15 academy striker with low center of gravity",
+      "press_report": "U15 Coach Notes: 'Razor-sharp acceleration in tight spaces and fearless willingness to shoot early.'",
+      "traits": ["Moves Into Channels"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "agility": 86, "balance": 86, "acceleration": 83, "finishing": 77,
+        "determination": 87, "off_the_ball": 78
+      }
+    },
+    {
+      "first_name": "Tsubasa", "last_name": "Ozora", "nation_code": "JPN",
+      "preferred_club_short": "BAR", "squad_status": "senior",
+      "age": 20, "height_cm": 175, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "MC,ST",
+      "ca": 167, "pa": 198, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Complete number 10 with iconic dipping Drive Shot & leadership",
+      "press_report": "World Football Digest: 'Treats the football as his best friend — combines transcendent technique, leadership, and ferocious dipping drives.'",
+      "traits": ["Curls Ball", "Tries Killer Balls Often", "Attempts Overhead Kicks", "Plays One-Twos"],
+      "unique_skills": ["Drive Shot"],
+      "attr_overrides": {
+        "technique": 99, "vision": 96, "passing": 95, "dribbling": 95,
+        "first_touch": 96, "long_shots": 93, "finishing": 88, "leadership": 96,
+        "determination": 99, "flair": 95, "decisions": 91, "stamina": 92
+      }
+    },
+    {
+      "first_name": "Genzo", "last_name": "Wakabayashi", "nation_code": "JPN",
+      "preferred_club_short": "HSV", "squad_status": "senior",
+      "age": 20, "height_cm": 183, "preferred_foot": "Right",
+      "primary_position": "GK", "secondary_positions": "",
+      "ca": 165, "pa": 196, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Super Great Goal Keeper commanding the entire penalty area",
+      "press_report": "German Goalkeeping Quarterly: 'Virtually unbeatable from outside the penalty box — sets the modern standard for shot-stopping.'",
+      "traits": [],
+      "unique_skills": ["SGGK Command"],
+      "attr_overrides": {
+        "gk_reflexes": 96, "gk_handling": 96, "gk_one_on_ones": 95, "gk_aerial_reach": 91,
+        "concentration": 95, "positioning": 95, "leadership": 92, "anticipation": 92,
+        "composure": 92, "determination": 95
+      }
+    },
+    {
+      "first_name": "Kojiro", "last_name": "Hyuga", "nation_code": "JPN",
+      "preferred_club_short": "JUV", "squad_status": "senior",
+      "age": 20, "height_cm": 180, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 159, "pa": 191, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Relentless powerhouse striker with thunderous Tiger Shot",
+      "press_report": "Turin Sports Review: 'Pure granite power and relentless hunger — barges straight through double-markers to unleash cannonball shots.'",
+      "traits": ["Shoots With Power", "Runs With Ball Often"],
+      "unique_skills": ["Tiger Shot"],
+      "attr_overrides": {
+        "strength": 96, "finishing": 91, "long_shots": 96, "determination": 96,
+        "bravery": 92, "aggression": 88, "balance": 92, "pace": 82,
+        "acceleration": 82, "heading": 83
+      }
+    },
+    {
+      "first_name": "Taro", "last_name": "Misaki", "nation_code": "JPN",
+      "preferred_club_short": "PSG", "squad_status": "senior",
+      "age": 20, "height_cm": 174, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "MC,AMR,ML",
+      "ca": 155, "pa": 189, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Silk-smooth creative artist and ultimate team player",
+      "press_report": "Parisian Football Weekly: 'Effortless spatial harmony and telepathic one-twos; elevates every attacker playing alongside him.'",
+      "traits": ["Plays One-Twos", "Tries Killer Balls Often", "Curls Ball"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "teamwork": 99, "passing": 92, "vision": 92, "first_touch": 92,
+        "crossing": 91, "technique": 92, "dribbling": 87, "off_the_ball": 87,
+        "work_rate": 87, "decisions": 88
+      }
+    },
+    {
+      "first_name": "Karl Heinz", "last_name": "Schneider", "nation_code": "GER",
+      "preferred_club_short": "MUN", "squad_status": "senior",
+      "age": 21, "height_cm": 183, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "",
+      "ca": 168, "pa": 196, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Young Emperor complete forward with lethal Fire Shot",
+      "press_report": "Kicker: 'The complete German number nine — blends majestic leadership, explosive strength, and unstoppable shooting.'",
+      "traits": ["Shoots With Power", "Places Shots", "Likes to Beat Offside Trap"],
+      "unique_skills": ["Tiger Shot"],
+      "attr_overrides": {
+        "finishing": 96, "long_shots": 95, "composure": 92, "strength": 91,
+        "leadership": 95, "determination": 95, "pace": 87, "acceleration": 87,
+        "technique": 91, "heading": 87, "off_the_ball": 91
+      }
+    },
+    {
+      "first_name": "Carlos", "last_name": "Santana", "nation_code": "BRA",
+      "preferred_club_short": "VAL", "squad_status": "senior",
+      "age": 20, "height_cm": 178, "preferred_foot": "Right",
+      "primary_position": "ST", "secondary_positions": "AMR,AMC",
+      "ca": 162, "pa": 194, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Surgical Brazilian forward with effortless technique",
+      "press_report": "Valencia Sporting Herald: 'Clinical, cold-blooded precision — every touch is calculated to the millimeter.'",
+      "traits": ["Curls Ball", "Places Shots", "Runs With Ball Often"],
+      "unique_skills": ["El Tigre Samba"],
+      "attr_overrides": {
+        "technique": 96, "finishing": 95, "dribbling": 92, "first_touch": 95,
+        "composure": 92, "flair": 91, "pace": 87, "acceleration": 87
+      }
+    },
+    {
+      "first_name": "Juan", "last_name": "Diaz", "nation_code": "ARG",
+      "preferred_club_short": "NAP", "squad_status": "senior",
+      "age": 20, "height_cm": 169, "preferred_foot": "Left",
+      "primary_position": "AMC", "secondary_positions": "ST,AMR",
+      "ca": 161, "pa": 193, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Argentine trequartista with mesmeric close control",
+      "press_report": "Il Mattino: 'Naples adores his fearless solo runs, dead-ball sorcery, and unshakeable balance.'",
+      "traits": ["Runs With Ball Often", "Curls Ball", "Hits Free Kicks With Power"],
+      "unique_skills": ["Drive Shot"],
+      "attr_overrides": {
+        "dribbling": 96, "flair": 99, "agility": 96, "balance": 96,
+        "technique": 95, "free_kick": 92, "vision": 91, "finishing": 87
+      }
+    },
+    {
+      "first_name": "Jun", "last_name": "Misugi", "nation_code": "JPN",
+      "preferred_club_short": "LIV", "squad_status": "senior",
+      "age": 20, "height_cm": 176, "preferred_foot": "Right",
+      "primary_position": "DC", "secondary_positions": "DM,MC",
+      "ca": 155, "pa": 193, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Elegant field general and ball-playing libero",
+      "press_report": "Mersey Tactical Review: 'Tactical genius who coordinates offside traps and launches attacks like a seasoned conductor.'",
+      "traits": ["Dictates Tempo", "Tries Killer Balls Often"],
+      "unique_skills": ["Bird's-Eye View"],
+      "attr_overrides": {
+        "vision": 96, "decisions": 96, "positioning": 96, "anticipation": 95,
+        "passing": 92, "technique": 92, "composure": 95, "leadership": 92,
+        "natural_fitness": 52, "stamina": 62
+      }
+    },
+    {
+      "first_name": "Hikaru", "last_name": "Matsuyama", "nation_code": "JPN",
+      "preferred_club_short": "LIV", "squad_status": "senior",
+      "age": 20, "height_cm": 176, "preferred_foot": "Right",
+      "primary_position": "DM", "secondary_positions": "DC,MC",
+      "ca": 151, "pa": 186, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Tireless anchor man, leader, and low-driven Eagle Shot specialist",
+      "press_report": "Northern Football Post: 'Never stops running even in pouring rain; his low-skimming Eagle Shot thrives on wet grass.'",
+      "traits": ["Shoots With Power", "Marks Opponent Tightly"],
+      "unique_skills": ["Union Captain's Grit"],
+      "attr_overrides": {
+        "stamina": 96, "work_rate": 96, "tackling": 91, "leadership": 95,
+        "determination": 96, "teamwork": 96, "long_shots": 87, "positioning": 87
+      }
+    },
+    {
+      "first_name": "Shingo", "last_name": "Aoi", "nation_code": "JPN",
+      "preferred_club_short": "INT", "squad_status": "senior",
+      "age": 18, "height_cm": 170, "preferred_foot": "Right",
+      "primary_position": "MC", "secondary_positions": "MR,AMC,WBR",
+      "ca": 143, "pa": 187, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Boundless-energy dynamo midfielder developed in Milan",
+      "press_report": "Milan Sporting Chronicle: 'Infectious enthusiasm, tireless legs, and daring turn-feints in midfield.'",
+      "traits": ["Runs With Ball Often", "Gets Forward Whenever Possible"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "stamina": 96, "work_rate": 95, "acceleration": 91, "agility": 91,
+        "dribbling": 87, "determination": 96, "teamwork": 87
+      }
+    },
+    {
+      "first_name": "Gino", "last_name": "Hernandez", "nation_code": "ITA",
+      "preferred_club_short": "INT", "squad_status": "senior",
+      "age": 21, "height_cm": 184, "preferred_foot": "Right",
+      "primary_position": "GK", "secondary_positions": "",
+      "ca": 158, "pa": 190, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Renowned Italian goalkeeper with Golden Right Hand handling",
+      "press_report": "La Gazzetta: 'Iron wrists and calm command of the back four.'",
+      "traits": [],
+      "unique_skills": ["Divine Zamora Reflex"],
+      "attr_overrides": {
+        "gk_reflexes": 95, "gk_handling": 92, "gk_one_on_ones": 91, "gk_aerial_reach": 87,
+        "positioning": 91, "leadership": 91, "concentration": 91
+      }
+    },
+    {
+      "first_name": "Takeshi", "last_name": "Sawada", "nation_code": "JPN",
+      "preferred_club_short": "JUV", "squad_status": "u15",
+      "age": 15, "height_cm": 166, "preferred_foot": "Right",
+      "primary_position": "AMC", "secondary_positions": "MC",
+      "ca": 118, "pa": 180, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Clever U15 academy playmaker with natural link-up vision",
+      "press_report": "Academy Report: 'Mature beyond his 15 years; consistently supplies strikers with perfectly weighted passes.'",
+      "traits": ["Plays One-Twos", "Tries Killer Balls Often"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "passing": 82, "vision": 83, "teamwork": 87, "technique": 82,
+        "first_touch": 82, "decisions": 82, "dribbling": 77
+      }
+    },
+    {
+      "first_name": "Elle Sid", "last_name": "Pierre", "nation_code": "FRA",
+      "preferred_club_short": "LYO", "squad_status": "senior",
+      "age": 21, "height_cm": 179, "preferred_foot": "Right",
+      "primary_position": "MC", "secondary_positions": "AMC",
+      "ca": 158, "pa": 191, "origin_pack": "captain_tsubasa",
+      "pack_notes": "Captain Tsubasa — Graceful French midfield maestro and captain",
+      "press_report": "Le Miroir des Sports: 'Aristocratic balance and artistry — controls matches from box to box.'",
+      "traits": ["Dictates Tempo", "Curls Ball", "Tries Killer Balls Often"],
+      "unique_skills": [],
+      "attr_overrides": {
+        "passing": 92, "vision": 92, "technique": 92, "flair": 92,
+        "leadership": 92, "composure": 92, "dribbling": 87, "long_shots": 82
+      }
+    }
+  ]
+}

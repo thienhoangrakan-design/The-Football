@@ -1,0 +1,22 @@
+# Browser desktop profile & local save games
+.desktop_profile/
+saves/
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build / Env / OS
+build/
+dist/
+release/
+.env
+.env.*
+.DS_Store
+Thumbs.db
