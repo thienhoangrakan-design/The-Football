@@ -636,6 +636,7 @@ function renderSquadScreen(isAcademyMode) {
             <button class="tab-btn ${activeTab === 'senior' ? 'active' : ''}" data-sq-tab="senior">Senior (${APP.state.squad_counts.senior || 0})</button>
             <button class="tab-btn ${activeTab === 'u18' ? 'active' : ''}" data-sq-tab="u18">U18 (${APP.state.squad_counts.u18 || 0})</button>
             <button class="tab-btn ${activeTab === 'u15' ? 'active' : ''}" data-sq-tab="u15">U15 (${APP.state.squad_counts.u15 || 0})</button>
+            <button class="tab-btn ${activeTab === 'loaned_out' ? 'active' : ''}" data-sq-tab="loaned_out">Out on Loan (${APP.state.squad_counts.loaned_out || 0})</button>
             <button class="tab-btn ${activeTab === 'all' ? 'active' : ''}" data-sq-tab="all">All</button>
           </div>
         </div>
@@ -666,6 +667,8 @@ function renderSquadScreen(isAcademyMode) {
                 <td><span class="pos-pill ${posClass(p.primary_position)}">${esc(p.primary_position)}</span></td>
                 <td>
                   <strong>${esc(playerFullName(p))}</strong>${packBadge(p.origin_pack)}
+                  ${p.parent_club_id && activeTab !== 'loaned_out' ? `<span class="badge cyan" title="On loan from ${esc(p.parent_club_name||'')}">LOAN IN</span>` : ''}
+                  ${activeTab === 'loaned_out' ? `<span class="badge purple">→ ${esc(p.loaned_to_club || 'Loan')} (until ${esc(p.loan_expiry)})</span>` : ''}
                   ${p.unique_skills?.length ? `<span class="badge amber">★</span>` : ''}
                   ${p.on_strike ? '<span class="badge red">STRIKE</span>' : ''}
                 </td>
@@ -682,9 +685,10 @@ function renderSquadScreen(isAcademyMode) {
                 </td>
                 <td>${p.goals}/${p.assists}</td>
                 <td onclick="event.stopPropagation()">
-                  ${p.squad_status === 'u15' ? `<button class="btn sm primary" data-move-pid="${p.id}" data-move-to="u18">↑U18</button> <button class="btn sm amber" data-move-pid="${p.id}" data-move-to="senior">↑1st</button>` : ''}
-                  ${p.squad_status === 'u18' ? `<button class="btn sm primary" data-move-pid="${p.id}" data-move-to="senior">↑1st</button>` : ''}
-                  ${p.squad_status === 'senior' && p.age <= 18 ? `<button class="btn sm" data-move-pid="${p.id}" data-move-to="u18">↓U18</button>` : ''}
+                  ${activeTab === 'loaned_out' ? `<button class="btn sm amber" data-recall-pid="${p.id}">↩ Recall</button>` : ''}
+                  ${activeTab !== 'loaned_out' && p.squad_status === 'u15' ? `<button class="btn sm primary" data-move-pid="${p.id}" data-move-to="u18">↑U18</button> <button class="btn sm amber" data-move-pid="${p.id}" data-move-to="senior">↑1st</button>` : ''}
+                  ${activeTab !== 'loaned_out' && p.squad_status === 'u18' ? `<button class="btn sm primary" data-move-pid="${p.id}" data-move-to="senior">↑1st</button>` : ''}
+                  ${activeTab !== 'loaned_out' && p.squad_status === 'senior' && p.age <= 18 ? `<button class="btn sm" data-move-pid="${p.id}" data-move-to="u18">↓U18</button>` : ''}
                 </td>
               </tr>
             `).join('')}
@@ -764,7 +768,7 @@ function renderTacticsScreen() {
                           ${ranked.map((r) => {
                             const p = playersById.get(r.player_id);
                             if (!p) return '';
-                            return `<option value="${p.id}" ${slot.player_id===p.id?'selected':''}>[${r.fit_score}% Fit • ${r.pos_label}] ${esc(playerFullName(p))} (${p.primary_position}, Fit ${p.fitness}%, ${p.form_label}${p.injury_days>0?' 🏥':''})</option>`;
+                            return `<option value="${p.id}" ${slot.player_id===p.id?'selected':''}>[${r.fit_score}% Fit • ${r.pos_label}] ${esc(playerFullName(p))} (${p.primary_position}, CA ${p.ca}/PA ${p.pa}, Fit ${p.fitness}%, ${p.form_label}${p.injury_days>0?' 🏥':''})</option>`;
                           }).join('')}
                         </select>
                       </td>
@@ -783,7 +787,7 @@ function renderTacticsScreen() {
           <div class="flex" style="flex-wrap:wrap;gap:6px">
             ${benchPool.slice(0, 18).map((p) => {
               const onBench = (tac.bench_ids || []).includes(p.id);
-              return `<button class="btn sm ${onBench?'primary':''}" data-toggle-bench="${p.id}">${onBench?'✓ ':''}${esc(playerFullName(p))} (${p.primary_position}, ${p.fitness}%)</button>`;
+              return `<button class="btn sm ${onBench?'primary':''}" data-toggle-bench="${p.id}">${onBench?'✓ ':''}${esc(playerFullName(p))} (${p.primary_position}, CA ${p.ca}/PA ${p.pa}, ${p.fitness}%)</button>`;
             }).join('')}
           </div>
         </div>
@@ -894,7 +898,7 @@ function renderMatchScreen() {
                             ${ranked.map((r) => {
                               const p = playersById.get(r.player_id);
                               if (!p) return '';
-                              return `<option value="${p.id}" ${sl.player_id===p.id?'selected':''}>[${r.fit_score}% Fit] ${esc(playerFullName(p))} (${p.fitness}%, ${p.form_label}${p.injury_days>0?' 🏥':''})</option>`;
+                              return `<option value="${p.id}" ${sl.player_id===p.id?'selected':''}>[${r.fit_score}% Fit] ${esc(playerFullName(p))} (CA ${p.ca}/PA ${p.pa}, ${p.fitness}%, ${p.form_label}${p.injury_days>0?' 🏥':''})</option>`;
                             }).join('')}
                           </select>
                         </td>
@@ -913,7 +917,7 @@ function renderMatchScreen() {
             <div class="flex" style="flex-wrap:wrap;gap:6px">
               ${benchPool.slice(0, 22).map((p) => {
                 const onB = (tt.bench_ids || []).includes(p.id);
-                return `<button class="btn sm ${onB?'primary':''}" data-temp-bench="${p.id}">${onB?'✓ ':''}${esc(playerFullName(p))} (${p.primary_position}, ${p.fitness}%)</button>`;
+                return `<button class="btn sm ${onB?'primary':''}" data-temp-bench="${p.id}">${onB?'✓ ':''}${esc(playerFullName(p))} (${p.primary_position}, CA ${p.ca}/PA ${p.pa}, ${p.fitness}%)</button>`;
               }).join('')}
             </div>
           </div>
@@ -989,24 +993,24 @@ function renderMatchScreen() {
         <div class="card">
           <div class="card-header"><div class="card-title">Flexible Subs (${myTeam.subs_used}/5) & Pitch Swaps</div></div>
           <div class="grid-2 mb-8">
-            <select id="sub-out" ${m.finished?'disabled':''}>${activeLineup.map((p) => `<option value="${p.id}">OUT: ${esc(p.name)} (${p.pos}, ${p.fitness}%)</option>`).join('')}</select>
-            <select id="sub-in" ${m.finished?'disabled':''}>${myTeam.bench.map((b) => `<option value="${b.id}">IN: ${esc(b.name)} (${b.pos}, ${b.fitness}%)</option>`).join('')}</select>
+            <select id="sub-out" ${m.finished?'disabled':''}>${activeLineup.map((p) => `<option value="${p.id}">OUT: ${esc(p.name)} (${p.pos}, CA ${p.ca}/PA ${p.pa}, ${p.fitness}%)</option>`).join('')}</select>
+            <select id="sub-in" ${m.finished?'disabled':''}>${myTeam.bench.map((b) => `<option value="${b.id}">IN: ${esc(b.name)} (${b.pos}, CA ${b.ca}/PA ${b.pa}, ${b.fitness}%)</option>`).join('')}</select>
           </div>
           <button class="btn primary sm mb-8" id="btn-make-sub" style="width:100%" ${m.finished || myTeam.subs_used >= 5 || !myTeam.bench.length ? 'disabled' : ''}>Bring On Substitute</button>
 
           <!-- Swap any two on-pitch players' positions live! -->
           <div class="text-muted" style="font-size:10px;text-transform:uppercase;margin-bottom:4px">Swap Any 2 On-Pitch Positions Live</div>
           <div class="grid-2 mb-8">
-            <select id="swap-a" ${m.finished?'disabled':''}>${activeLineup.map((p) => `<option value="${p.id}">${esc(p.name)} (${p.pos})</option>`).join('')}</select>
-            <select id="swap-b" ${m.finished?'disabled':''}>${[...activeLineup].reverse().map((p) => `<option value="${p.id}">${esc(p.name)} (${p.pos})</option>`).join('')}</select>
+            <select id="swap-a" ${m.finished?'disabled':''}>${activeLineup.map((p) => `<option value="${p.id}">${esc(p.name)} (${p.pos}, CA ${p.ca}/PA ${p.pa})</option>`).join('')}</select>
+            <select id="swap-b" ${m.finished?'disabled':''}>${[...activeLineup].reverse().map((p) => `<option value="${p.id}">${esc(p.name)} (${p.pos}, CA ${p.ca}/PA ${p.pa})</option>`).join('')}</select>
           </div>
           <button class="btn sm" id="btn-swap-pos" style="width:100%" ${m.finished?'disabled':''}>⇄ Swap Pitch Positions</button>
 
           <div class="table-wrap mt-8" style="max-height:210px">
             <table class="fm-table">
-              <thead><tr><th>Pos</th><th>Player</th><th>Fit</th><th>Fit%</th><th>Rtg</th></tr></thead>
+              <thead><tr><th>Pos</th><th>Player</th><th>CA/PA</th><th>Fit</th><th>Rtg</th></tr></thead>
               <tbody>
-                ${myTeam.lineup.map((p) => `<tr style="${p.sent_off?'opacity:0.4':''}"><td>${esc(p.pos)}</td><td><strong>${esc(p.name)}</strong>${p.red?' 🟥':(p.yellow?' 🟨':'')}</td><td class="${p.fitness>=75?'text-green':'text-amber'}">${p.fitness}%</td><td class="text-cyan">${p.role_fit}%</td><td><strong>${p.rating.toFixed(1)}</strong></td></tr>`).join('')}
+                ${myTeam.lineup.map((p) => `<tr style="${p.sent_off?'opacity:0.4':''}"><td>${esc(p.pos)}</td><td><strong>${esc(p.name)}</strong>${p.red?' 🟥':(p.yellow?' 🟨':'')}</td><td style="font-size:11px">${p.ca}/<span class="text-cyan">${p.pa}</span></td><td class="${p.fitness>=75?'text-green':'text-amber'}">${p.fitness}%</td><td><strong>${p.rating.toFixed(1)}</strong></td></tr>`).join('')}
               </tbody>
             </table>
           </div>
@@ -1328,36 +1332,77 @@ async function openPlayerModal(playerId) {
             ${renderAttrCol('Physical', APP.constants.physical_attrs)}
           </div>
 
-          ${p.is_user_player ? `
-            <div class="grid-2 mt-12">
+          ${p.is_loaned_in_to_user ? `
+            <div class="card mt-12" style="background:rgba(56,189,248,0.10);border-color:rgba(56,189,248,0.4)">
+              <div class="flex-between">
+                <div><strong>📋 On Loan from ${esc(p.parent_club_name || 'Parent Club')}</strong> • Until ${esc(p.loan_expiry)} • Wage Share: ${p.loan_wage_pct}%</div>
+                ${p.loan_option_to_buy > 0 ? `<button class="btn primary sm" id="btn-loan-buy-opt">✓ Exercise Buy Option (${fmtMoney(p.loan_option_to_buy)})</button>` : '<span class="badge cyan">Standard Loan</span>'}
+              </div>
+            </div>
+          ` : ''}
+
+          ${p.is_user_owned_loaned_out ? `
+            <div class="card mt-12" style="background:rgba(168,85,247,0.12);border-color:rgba(168,85,247,0.4)">
+              <div class="flex-between">
+                <div><strong>📋 Currently Loaned Out to ${esc(p.club_name)}</strong> • Until ${esc(p.loan_expiry)}</div>
+                <button class="btn amber sm" id="btn-modal-recall">↩ Recall from Loan</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${p.is_user_player && !p.is_loaned_in_to_user ? `
+            <div class="grid-3 mt-12">
               <div class="card" style="background:var(--bg-2)">
-                <div class="card-header"><div class="card-title">Sell Player / Pre-Bosman Rights</div></div>
-                <div class="flex mb-8"><input id="offer-ask" type="number" value="${Math.round(p.market_value * 1.15)}" style="flex:1" /><button class="btn primary sm" id="btn-offer-clubs">📢 Offer to Clubs</button></div>
-                <button class="btn danger sm" id="btn-release-reg" style="width:100%">Release Registration (Free Agent)</button>
+                <div class="card-header"><div class="card-title">Sell Player</div></div>
+                <div class="flex mb-8"><input id="offer-ask" type="number" value="${Math.round(p.market_value * 1.15)}" style="flex:1;min-width:0" /><button class="btn primary sm" id="btn-offer-clubs">📢 Sell</button></div>
+                <button class="btn danger sm" id="btn-release-reg" style="width:100%">Release Registration</button>
               </div>
               <div class="card" style="background:var(--bg-2)">
-                <div class="card-header"><div class="card-title">Renew Contract (No Playing-Time Promise)</div></div>
+                <div class="card-header"><div class="card-title">📋 Offer for Loan (OUT)</div></div>
+                <div class="grid-2 mb-8">
+                  <input id="lout-fee" type="number" value="0" placeholder="Loan Fee £" />
+                  <input id="lout-wpct" type="number" min="20" max="100" value="80" placeholder="Wage %" />
+                </div>
+                <button class="btn cyan sm" id="btn-offer-loan" style="width:100%">Find Interested Loan Clubs</button>
+                <div id="loan-out-offers" class="mt-8" style="display:flex;flex-direction:column;gap:4px"></div>
+              </div>
+              <div class="card" style="background:var(--bg-2)">
+                <div class="card-header"><div class="card-title">Renew Contract</div></div>
                 <div class="grid-2 mb-8">
                   <input id="ren-wage" type="number" value="${Math.round(p.wage * 1.15)}" placeholder="Wage/wk" />
-                  <select id="ren-years">${[1,2,3,4,5].map((y) => `<option value="${y}" ${y===3?'selected':''}>${y} Years</option>`).join('')}</select>
+                  <select id="ren-years">${[1,2,3,4,5].map((y) => `<option value="${y}" ${y===3?'selected':''}>${y} Yrs</option>`).join('')}</select>
                 </div>
-                <div class="flex mb-8" style="flex-wrap:wrap;gap:6px">
-                  ${perksCatalog.slice(0, 3).map((pk) => `<label style="font-size:10px;display:flex;gap:3px;align-items:center"><input type="checkbox" class="ren-perk" value="${pk.id}"/>${esc(pk.label)}</label>`).join('')}
+                <div class="flex mb-8" style="flex-wrap:wrap;gap:4px">
+                  ${perksCatalog.slice(0, 2).map((pk) => `<label style="font-size:10px;display:flex;gap:3px;align-items:center"><input type="checkbox" class="ren-perk" value="${pk.id}"/>${esc(pk.label)}</label>`).join('')}
                 </div>
                 <button class="btn primary sm" id="btn-renew-contract" style="width:100%">Sign Renewal</button>
               </div>
             </div>
-          ` : `
-            <div class="card mt-12" style="background:var(--bg-2)">
-              <div class="card-header"><div class="card-title">🤝 Multi-Round Negotiation (Haggle / Ép giá)</div><span class="text-green">Budget: ${fmtMoney(APP.state.club.transfer_budget)}</span></div>
-              <div class="grid-3 mb-8">
-                <div><div class="text-muted" style="font-size:10px">OPENING FEE (£)</div><input id="bid-fee" type="number" value="${Math.round(p.market_value * 0.95)}" style="width:100%" /></div>
-                <div><div class="text-muted" style="font-size:10px">INSTALLMENTS (£)</div><input id="bid-inst" type="number" value="0" style="width:100%" /></div>
-                <div><div class="text-muted" style="font-size:10px">SELL-ON (%)</div><input id="bid-sellon" type="number" min="0" max="40" value="10" style="width:100%" /></div>
+          ` : (!p.is_user_player && !p.is_user_owned_loaned_out ? `
+            <div class="grid-2 mt-12">
+              <div class="card" style="background:var(--bg-2)">
+                <div class="card-header"><div class="card-title">🤝 Buy Transfer (Haggle / Ép giá)</div><span class="text-green">${fmtMoney(APP.state.club.transfer_budget)}</span></div>
+                <div class="grid-3 mb-8">
+                  <div><div class="text-muted" style="font-size:10px">FEE (£)</div><input id="bid-fee" type="number" value="${Math.round(p.market_value * 0.95)}" style="width:100%" /></div>
+                  <div><div class="text-muted" style="font-size:10px">INST (£)</div><input id="bid-inst" type="number" value="0" style="width:100%" /></div>
+                  <div><div class="text-muted" style="font-size:10px">SELL-ON %</div><input id="bid-sellon" type="number" min="0" max="40" value="10" style="width:100%" /></div>
+                </div>
+                <button class="btn primary" id="btn-start-neg" style="width:100%">Open Negotiation Table →</button>
               </div>
-              <div class="flex-between"><span class="text-dim" style="font-size:11px">Includes contextual club valuation + duration/perks/bonuses contract stage!</span><button class="btn primary" id="btn-start-neg">Open Negotiation Table →</button></div>
+              <div class="card" style="background:var(--bg-2)">
+                <div class="card-header"><div class="card-title">📋 Loan IN Offer</div><span class="badge cyan">Borrow</span></div>
+                <div class="grid-3 mb-8">
+                  <div><div class="text-muted" style="font-size:10px">LOAN FEE (£)</div><input id="lin-fee" type="number" value="${Math.round(p.market_value * 0.05)}" style="width:100%" /></div>
+                  <div><div class="text-muted" style="font-size:10px">WAGE %</div><input id="lin-wpct" type="number" min="20" max="100" value="100" style="width:100%" /></div>
+                  <div><div class="text-muted" style="font-size:10px">OPT BUY (£)</div><input id="lin-opt" type="number" value="0" style="width:100%" /></div>
+                </div>
+                <div class="flex-between">
+                  <select id="lin-dur" style="width:110px"><option value="1">1 Season</option><option value="2">2 Seasons</option></select>
+                  <button class="btn amber" id="btn-loan-in">Submit Loan Offer</button>
+                </div>
+              </div>
             </div>
-          `}
+          ` : '')}
         </div>
       </div>
     `;
@@ -1391,6 +1436,59 @@ async function openPlayerModal(playerId) {
         const res = await api('/api/negotiations/start', { method: 'POST', body: JSON.stringify({ player_id: p.id, fee: Number(document.getElementById('bid-fee').value), installments: Number(document.getElementById('bid-inst').value), sell_on_pct: Number(document.getElementById('bid-sellon').value) }) });
         APP.state = res.state; APP.activeNeg = res.negotiation; close(); await navigate('transfers');
       } catch (e) { toast(e.message, true); }
+    });
+    document.getElementById('btn-loan-in')?.addEventListener('click', async () => {
+      try {
+        const res = await api('/api/loans/in', {
+          method: 'POST',
+          body: JSON.stringify({
+            player_id: p.id,
+            loan_fee: Number(document.getElementById('lin-fee').value),
+            wage_pct: Number(document.getElementById('lin-wpct').value),
+            option_to_buy: Number(document.getElementById('lin-opt').value),
+            duration_seasons: Number(document.getElementById('lin-dur').value),
+          }),
+        });
+        toast(res.reason, !res.accepted);
+        if (res.accepted) { APP.state = res.state; close(); await loadScreenData(APP.screen); render(); }
+      } catch (e) { toast(e.message, true); }
+    });
+    document.getElementById('btn-offer-loan')?.addEventListener('click', async () => {
+      try {
+        const res = await api('/api/loans/offer-out', {
+          method: 'POST',
+          body: JSON.stringify({
+            player_id: p.id,
+            loan_fee: Number(document.getElementById('lout-fee').value),
+            wage_pct: Number(document.getElementById('lout-wpct').value),
+          }),
+        });
+        toast(res.message, !res.offers?.length);
+        const box = document.getElementById('loan-out-offers');
+        if (box && res.offers?.length) {
+          box.innerHTML = res.offers.map((o) => `
+            <div class="flex-between" style="background:var(--bg-1);padding:5px 7px;border-radius:4px;font-size:11px">
+              <span><strong>${esc(o.club_name)}</strong> (${o.wage_pct}% wage, ${fmtMoney(o.loan_fee)})</span>
+              <button class="btn sm primary" data-send-loan="${o.club_id}" data-lfee="${o.loan_fee}" data-lwp="${o.wage_pct}">Send →</button>
+            </div>
+          `).join('');
+          box.querySelectorAll('[data-send-loan]').forEach((b) => b.addEventListener('click', async () => {
+            try {
+              const r2 = await api('/api/loans/accept-out', {
+                method: 'POST',
+                body: JSON.stringify({ player_id: p.id, borrowing_club_id: Number(b.dataset.sendLoan), loan_fee: Number(b.dataset.lfee), wage_pct: Number(b.dataset.lwp) }),
+              });
+              APP.state = r2.state; toast(r2.message); close(); await loadScreenData(APP.screen); render();
+            } catch (err) { toast(err.message, true); }
+          }));
+        }
+      } catch (e) { toast(e.message, true); }
+    });
+    document.getElementById('btn-modal-recall')?.addEventListener('click', async () => {
+      try { const res = await api('/api/loans/recall', { method: 'POST', body: JSON.stringify({ player_id: p.id }) }); APP.state = res.state; toast(res.message); close(); await loadScreenData(APP.screen); render(); } catch (e) { toast(e.message, true); }
+    });
+    document.getElementById('btn-loan-buy-opt')?.addEventListener('click', async () => {
+      try { const res = await api('/api/loans/buy-option', { method: 'POST', body: JSON.stringify({ player_id: p.id }) }); APP.state = res.state; toast(res.message); close(); await loadScreenData(APP.screen); render(); } catch (e) { toast(e.message, true); }
     });
   } catch (e) { toast(e.message, true); }
 }
@@ -1527,6 +1625,9 @@ function bindScreenEvents() {
     }));
     document.querySelectorAll('[data-move-pid]').forEach((b) => b.addEventListener('click', async () => {
       try { await api(`/api/players/${b.dataset.movePid}/move`, { method: 'POST', body: JSON.stringify({ squad_status: b.dataset.moveTo }) }); await refreshState(); await loadScreenData(APP.screen); render(); toast(`Moved to ${b.dataset.moveTo.toUpperCase()}`); } catch (e) { toast(e.message, true); }
+    }));
+    document.querySelectorAll('[data-recall-pid]').forEach((b) => b.addEventListener('click', async () => {
+      try { const res = await api('/api/loans/recall', { method: 'POST', body: JSON.stringify({ player_id: Number(b.dataset.recallPid) }) }); APP.state = res.state; await loadScreenData(APP.screen); render(); toast(res.message); } catch (e) { toast(e.message, true); }
     }));
     document.querySelectorAll('.train-sel').forEach((sel) => sel.addEventListener('change', async () => {
       await api(`/api/players/${sel.dataset.trainPid}/training`, { method: 'POST', body: JSON.stringify({ training_focus: sel.value }) }); toast(`Training: ${sel.value}`);

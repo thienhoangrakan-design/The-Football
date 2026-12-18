@@ -65,6 +65,12 @@ CREATE TABLE IF NOT EXISTS players (
     common_name TEXT,
     nation_id INTEGER NOT NULL REFERENCES nations(id),
     club_id INTEGER REFERENCES clubs(id),
+    parent_club_id INTEGER REFERENCES clubs(id),
+    loan_expiry TEXT NOT NULL DEFAULT '',
+    loan_fee INTEGER NOT NULL DEFAULT 0,
+    loan_wage_pct INTEGER NOT NULL DEFAULT 100,
+    loan_option_to_buy INTEGER NOT NULL DEFAULT 0,
+    loan_listed INTEGER NOT NULL DEFAULT 0,
     squad_status TEXT NOT NULL DEFAULT 'senior', -- 'senior', 'u18', 'u15', 'free_agent'
     age INTEGER NOT NULL,
     dob TEXT NOT NULL,

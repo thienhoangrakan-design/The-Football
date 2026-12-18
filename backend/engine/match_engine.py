@@ -67,6 +67,7 @@ class SimPlayer:
     vx: float = 0.0
     vy: float = 0.0
     ca: int = 120
+    pa: int = 140
     morale: float = 75.0
     fitness: float = 95.0
     sharpness: float = 85.0
@@ -184,7 +185,7 @@ def _load_team_sim_players(
                 id=p["id"], name=full_n, short_name=short_n, shirt_num=idx + 1,
                 side=side, slot=idx, pos=slot["pos"], role=role, duty=duty,
                 base_x=bx, base_y=by, x=px, y=py,
-                ca=p["ca"], morale=float(p["morale"]), fitness=float(p["fitness"]),
+                ca=p["ca"], pa=p["pa"], morale=float(p["morale"]), fitness=float(p["fitness"]),
                 sharpness=float(p.get("sharpness", 85)),
                 form_score=int(p.get("form_score", 68)),
                 team_chemistry=int(p.get("team_chemistry", 76)),
@@ -568,7 +569,7 @@ class LiveMatchEngine:
             id=in_row["id"], name=full_n, short_name=short_n, shirt_num=12 + subs_used,
             side=side, slot=out_p.slot, pos=out_p.pos, role=new_role, duty=new_duty,
             base_x=out_p.base_x, base_y=out_p.base_y, x=out_p.x, y=out_p.y,
-            ca=in_row["ca"], morale=float(in_row["morale"]), fitness=float(in_row["fitness"]),
+            ca=in_row["ca"], pa=in_row["pa"], morale=float(in_row["morale"]), fitness=float(in_row["fitness"]),
             sharpness=float(in_row.get("sharpness", 85)),
             form_score=int(in_row.get("form_score", 68)),
             team_chemistry=int(in_row.get("team_chemistry", 76)),
@@ -1061,13 +1062,13 @@ class LiveMatchEngine:
                 "tactic": self.home_tactic,
                 "lineup": [
                     {"id": p.id, "name": p.name, "pos": p.pos, "role": p.role, "duty": p.duty, "num": p.shirt_num,
-                     "fitness": round(p.fitness), "morale": round(p.morale), "form_score": p.form_score,
+                     "ca": p.ca, "pa": p.pa, "fitness": round(p.fitness), "morale": round(p.morale), "form_score": p.form_score,
                      "role_fit": p.role_fit_score, "goals": p.goals, "assists": p.assists,
                      "xg": round(p.xg, 2), "rating": round(p.rating, 1), "yellow": p.yellow, "red": p.red, "sent_off": p.sent_off}
                     for p in self.home_players
                 ],
                 "bench": [
-                    {"id": b["id"], "name": display_player_name(b, self.name_mode)[0], "pos": b["primary_position"], "ca": b["ca"], "fitness": b["fitness"], "form_score": b.get("form_score", 68)}
+                    {"id": b["id"], "name": display_player_name(b, self.name_mode)[0], "pos": b["primary_position"], "ca": b["ca"], "pa": b["pa"], "fitness": b["fitness"], "form_score": b.get("form_score", 68)}
                     for b in self.home_bench
                 ],
             },
@@ -1079,13 +1080,13 @@ class LiveMatchEngine:
                 "tactic": self.away_tactic,
                 "lineup": [
                     {"id": p.id, "name": p.name, "pos": p.pos, "role": p.role, "duty": p.duty, "num": p.shirt_num,
-                     "fitness": round(p.fitness), "morale": round(p.morale), "form_score": p.form_score,
+                     "ca": p.ca, "pa": p.pa, "fitness": round(p.fitness), "morale": round(p.morale), "form_score": p.form_score,
                      "role_fit": p.role_fit_score, "goals": p.goals, "assists": p.assists,
                      "xg": round(p.xg, 2), "rating": round(p.rating, 1), "yellow": p.yellow, "red": p.red, "sent_off": p.sent_off}
                     for p in self.away_players
                 ],
                 "bench": [
-                    {"id": b["id"], "name": display_player_name(b, self.name_mode)[0], "pos": b["primary_position"], "ca": b["ca"], "fitness": b["fitness"], "form_score": b.get("form_score", 68)}
+                    {"id": b["id"], "name": display_player_name(b, self.name_mode)[0], "pos": b["primary_position"], "ca": b["ca"], "pa": b["pa"], "fitness": b["fitness"], "form_score": b.get("form_score", 68)}
                     for b in self.away_bench
                 ],
             },

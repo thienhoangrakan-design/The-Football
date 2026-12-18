@@ -11,6 +11,7 @@ from backend.generators.world_gen import generate_annual_u15_intake
 from backend.systems.ai_clubs import run_ai_club_transfer_activity
 from backend.systems.delegation import get_delegation, run_delegated_staff_tasks
 from backend.systems.interviews import create_union_strike_interview
+from backend.systems.loans import process_expired_loans
 from backend.systems.management import process_arriving_scout_reports
 
 
@@ -359,6 +360,9 @@ def _rollover_season(db: Database, season_year: int, user_club_id: int | None) -
         for cid in [r["club_id"] for r in t2_table[:spots]]:
             db.execute("UPDATE clubs SET league_id = ? WHERE id = ?", (t1["id"], cid), commit=False)
 
+    # Return any expired loans back to their parent clubs at end of season
+    process_expired_loans(db, user_club_id, f"{new_season}-07-01")
+
     # Pre-Bosman Retain & Transfer: expired contracts become 'retained' (club keeps registration rights!)
     cutoff = f"{new_season}-07-01"
     db.execute(
@@ -434,9 +438,10 @@ def advance_world(db: Database, max_days: int = 7) -> dict[str, Any]:
         cur_date = cur_date + timedelta(days=1)
         days_advanced += 1
 
-        # Deliver 1908 postal scout reports & daily injury rehabilitation!
+        # Deliver 1908 postal scout reports, daily injury rehab & any expired loans!
         reports_delivered += process_arriving_scout_reports(db, cur_date.isoformat())
         _daily_injury_rehabilitation(db, user_club_id, cur_date.isoformat())
+        process_expired_loans(db, user_club_id, cur_date.isoformat())
 
         if cur_date.weekday() == 0:
             _weekly_training_and_academy_growth(db, user_club_id, cur_date.isoformat())

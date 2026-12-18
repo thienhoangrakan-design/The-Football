@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import tempfile
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,13 @@ from backend.i18n import TRANSLATIONS
 from backend.importers.csv_importer import import_players_from_csv
 from backend.systems.delegation import get_delegation, update_delegation
 from backend.systems.interviews import answer_interview, create_interview
+from backend.systems.loans import (
+    accept_loan_out,
+    exercise_loan_buy_option,
+    offer_player_for_loan,
+    recall_loaned_player,
+    request_loan_in,
+)
 from backend.systems.tactics_fit import calculate_role_suitability, form_label
 from backend.systems.management import (
     counter_negotiation,
@@ -279,6 +287,9 @@ def _build_game_state(db: Database) -> dict[str, Any]:
         r["squad_status"]: r["cnt"]
         for r in db.query_all("SELECT squad_status, COUNT(*) AS cnt FROM players WHERE club_id = ? GROUP BY squad_status", (cid,))
     }
+    squad_counts["loaned_out"] = db.query_one(
+        "SELECT COUNT(*) AS cnt FROM players WHERE parent_club_id = ?", (cid,)
+    )["cnt"]
 
     return {
         "save_name": meta.get("save_name", "The Football"),
@@ -428,11 +439,27 @@ async def api_club_squad(request: Request):
     club_id = int(request.path_params["club_id"])
     status = request.query_params.get("status", "senior")
     name_mode = db.get_meta("name_mode", "historical") or "historical"
-    if status == "all":
+    if status == "loaned_out":
         players = db.query_all(
             """
-            SELECT p.*, n.code AS nation_code, n.name AS nation_name
-            FROM players p JOIN nations n ON p.nation_id = n.id
+            SELECT p.*, n.code AS nation_code, n.name AS nation_name,
+                   c.name AS loaned_to_club, c.id AS loaned_to_club_id
+            FROM players p
+            JOIN nations n ON p.nation_id = n.id
+            LEFT JOIN clubs c ON p.club_id = c.id
+            WHERE p.parent_club_id = ?
+            ORDER BY p.ca DESC
+            """,
+            (club_id,),
+        )
+    elif status == "all":
+        players = db.query_all(
+            """
+            SELECT p.*, n.code AS nation_code, n.name AS nation_name,
+                   pc.name AS parent_club_name
+            FROM players p
+            JOIN nations n ON p.nation_id = n.id
+            LEFT JOIN clubs pc ON p.parent_club_id = pc.id
             WHERE p.club_id = ?
             ORDER BY CASE p.squad_status WHEN 'senior' THEN 1 WHEN 'u18' THEN 2 ELSE 3 END, p.ca DESC
             """,
@@ -441,8 +468,11 @@ async def api_club_squad(request: Request):
     else:
         players = db.query_all(
             """
-            SELECT p.*, n.code AS nation_code, n.name AS nation_name
-            FROM players p JOIN nations n ON p.nation_id = n.id
+            SELECT p.*, n.code AS nation_code, n.name AS nation_name,
+                   pc.name AS parent_club_name
+            FROM players p
+            JOIN nations n ON p.nation_id = n.id
+            LEFT JOIN clubs pc ON p.parent_club_id = pc.id
             WHERE p.club_id = ? AND p.squad_status = ?
             ORDER BY p.ca DESC
             """,
@@ -468,10 +498,12 @@ async def api_player_detail(request: Request):
     p = db.query_one(
         """
         SELECT p.*, n.name AS nation_name, n.code AS nation_code,
-               c.name AS club_name, c.short_name AS club_short, c.primary_color AS club_color, c.city AS club_city
+               c.name AS club_name, c.short_name AS club_short, c.primary_color AS club_color, c.city AS club_city,
+               pc.name AS parent_club_name
         FROM players p
         JOIN nations n ON p.nation_id = n.id
         LEFT JOIN clubs c ON p.club_id = c.id
+        LEFT JOIN clubs pc ON p.parent_club_id = pc.id
         WHERE p.id = ?
         """,
         (pid,),
@@ -488,7 +520,9 @@ async def api_player_detail(request: Request):
     p["avg_rating"] = round(p["rating_sum"] / p["apps"], 2) if p["apps"] > 0 else 0.0
     user_cid = STATE.user_club_id()
     p["is_user_player"] = p["club_id"] == user_cid
-    scouted = is_player_scouted(db, user_cid, p)
+    p["is_user_owned_loaned_out"] = p.get("parent_club_id") == user_cid
+    p["is_loaned_in_to_user"] = (p["club_id"] == user_cid and p.get("parent_club_id") is not None)
+    scouted = is_player_scouted(db, user_cid, p) or p["is_user_owned_loaned_out"]
     masked = mask_player_if_unscouted(p, scouted)
     in_transit = db.query_one("SELECT * FROM scout_assignments WHERE player_id = ? AND status = 'in_transit'", (pid,))
     masked["scout_in_transit"] = in_transit
@@ -1001,6 +1035,76 @@ async def api_interview_answer(request: Request):
         return _error(str(exc))
 
 
+async def api_loan_in(request: Request):
+    db = STATE.require_db()
+    body = await request.json()
+    try:
+        res = request_loan_in(
+            db, STATE.user_club_id(), int(body["player_id"]),
+            loan_fee=int(body.get("loan_fee", 0)),
+            wage_pct=int(body.get("wage_pct", 100)),
+            option_to_buy=int(body.get("option_to_buy", 0)),
+            duration_seasons=int(body.get("duration_seasons", 1)),
+        )
+        res["state"] = _build_game_state(db)
+        return JSONResponse(res)
+    except ValueError as exc:
+        return _error(str(exc))
+
+
+async def api_loan_offer_out(request: Request):
+    db = STATE.require_db()
+    body = await request.json()
+    try:
+        res = offer_player_for_loan(
+            db, STATE.user_club_id(), int(body["player_id"]),
+            loan_fee=int(body.get("loan_fee", 0)),
+            wage_pct=int(body.get("wage_pct", 80)),
+            option_to_buy=int(body.get("option_to_buy", 0)),
+        )
+        return JSONResponse(res)
+    except ValueError as exc:
+        return _error(str(exc))
+
+
+async def api_loan_accept_out(request: Request):
+    db = STATE.require_db()
+    body = await request.json()
+    try:
+        res = accept_loan_out(
+            db, STATE.user_club_id(), int(body["player_id"]), int(body["borrowing_club_id"]),
+            loan_fee=int(body.get("loan_fee", 0)),
+            wage_pct=int(body.get("wage_pct", 80)),
+            option_to_buy=int(body.get("option_to_buy", 0)),
+        )
+        res["state"] = _build_game_state(db)
+        return JSONResponse(res)
+    except ValueError as exc:
+        return _error(str(exc))
+
+
+async def api_loan_recall(request: Request):
+    db = STATE.require_db()
+    body = await request.json()
+    try:
+        res = recall_loaned_player(db, STATE.user_club_id(), int(body["player_id"]))
+        res["state"] = _build_game_state(db)
+        return JSONResponse(res)
+    except ValueError as exc:
+        return _error(str(exc))
+
+
+async def api_loan_buy_option(request: Request):
+    db = STATE.require_db()
+    body = await request.json()
+    try:
+        res = exercise_loan_buy_option(db, STATE.user_club_id(), int(body["player_id"]))
+        res["state"] = _build_game_state(db)
+        return JSONResponse(res)
+    except ValueError as exc:
+        return _error(str(exc))
+
+
 async def api_data_hub(request: Request):
     db = STATE.require_db()
     season = int(db.get_meta("season_year", "1908") or "1908")
@@ -1043,6 +1147,11 @@ routes = [
     Route("/api/players/{player_id:int}/release", api_player_release, methods=["POST"]),
     Route("/api/players/{player_id:int}/offer-clubs", api_player_offer_clubs, methods=["POST"]),
     Route("/api/players/{player_id:int}/renew", api_player_renew, methods=["POST"]),
+    Route("/api/loans/in", api_loan_in, methods=["POST"]),
+    Route("/api/loans/offer-out", api_loan_offer_out, methods=["POST"]),
+    Route("/api/loans/accept-out", api_loan_accept_out, methods=["POST"]),
+    Route("/api/loans/recall", api_loan_recall, methods=["POST"]),
+    Route("/api/loans/buy-option", api_loan_buy_option, methods=["POST"]),
     Route("/api/delegation", api_get_delegation, methods=["GET"]),
     Route("/api/delegation", api_update_delegation, methods=["POST"]),
     Route("/api/scouting/dispatch", api_scout_dispatch, methods=["POST"]),
@@ -1075,5 +1184,10 @@ routes = [
     Mount("/static", app=StaticFiles(directory=str(FRONTEND_DIR)), name="static"),
 ]
 
-app = Starlette(debug=False, routes=routes)
+async def _global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    traceback.print_exc()
+    return JSONResponse({"error": f"{type(exc).__name__}: {exc}"}, status_code=500)
+
+
+app = Starlette(debug=False, routes=routes, exception_handlers={Exception: _global_exception_handler})
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])

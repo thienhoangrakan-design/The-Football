@@ -279,5 +279,42 @@ def test_role_fit_temp_lineup_swaps_delegation_perks_and_rehab(tmp_path: Path):
     advance_world(db, max_days=6)
     mid_inj = db.query_one("SELECT injury_days, rehab_phase FROM players WHERE id = ?", (st["id"],))
     assert mid_inj["injury_days"] < 10 and mid_inj["rehab_phase"] in ("rehab", "match_sharpness", "fit")
+
+    # 7. Full Loan System (Loan IN + Option-to-Buy + Loan OUT + Recall)
+    from backend.systems.loans import (
+        accept_loan_out,
+        exercise_loan_buy_option,
+        offer_player_for_loan,
+        recall_loaned_player,
+        request_loan_in,
+    )
+    # Loan IN a U18 prospect from another club with optional buy fee
+    loan_target = db.query_one(
+        "SELECT * FROM players WHERE club_id != ? AND squad_status = 'u18' ORDER BY pa DESC LIMIT 1",
+        (ars["id"],),
+    )
+    assert loan_target is not None
+    opt_fee = int(loan_target["market_value"] * 1.3)
+    lin = request_loan_in(db, ars["id"], loan_target["id"], loan_fee=50_000, wage_pct=100, option_to_buy=opt_fee)
+    assert lin["accepted"] is True
+    loaned_p = db.query_one("SELECT club_id, parent_club_id, loan_option_to_buy FROM players WHERE id = ?", (loan_target["id"],))
+    assert loaned_p["club_id"] == ars["id"] and loaned_p["parent_club_id"] is not None
+    # Exercise optional buy-out clause
+    buy_res = exercise_loan_buy_option(db, ars["id"], loan_target["id"])
+    assert buy_res["ok"] is True
+    assert db.query_one("SELECT parent_club_id FROM players WHERE id = ?", (loan_target["id"],))["parent_club_id"] is None
+
+    # Loan OUT a U18 player from ARS -> Accept AI loan offer -> Recall back!
+    own_youth = db.query_one("SELECT * FROM players WHERE club_id = ? AND squad_status = 'u18' LIMIT 1", (ars["id"],))
+    assert own_youth is not None
+    lout = offer_player_for_loan(db, ars["id"], own_youth["id"], loan_fee=0, wage_pct=60)
+    assert lout["ok"] is True and len(lout["offers"]) >= 1
+    acc = accept_loan_out(db, ars["id"], own_youth["id"], lout["offers"][0]["club_id"], loan_fee=0, wage_pct=60)
+    assert acc["ok"] is True
+    assert db.query_one("SELECT parent_club_id FROM players WHERE id = ?", (own_youth["id"],))["parent_club_id"] == ars["id"]
+    rec = recall_loaned_player(db, ars["id"], own_youth["id"])
+    assert rec["ok"] is True
+    assert db.query_one("SELECT club_id, parent_club_id FROM players WHERE id = ?", (own_youth["id"],))["club_id"] == ars["id"]
     db.close()
+
 
